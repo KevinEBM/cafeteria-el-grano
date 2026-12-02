@@ -50,6 +50,11 @@ public class ProductoController {
         return respuesta;
     }
 
+    @GetMapping("/resumen")
+    public ResumenInventario resumen() {
+        return servicio.resumen();
+    }
+
     @PostMapping
     public ResponseEntity<ProductoRespuesta> crear(@Valid @RequestBody NuevoProducto datos) {
         Producto creado = servicio.crear(datos);
