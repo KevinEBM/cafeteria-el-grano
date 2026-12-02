@@ -2,6 +2,7 @@ package co.cue.cafeteria.producto;
 
 import jakarta.validation.Valid;
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,6 +39,15 @@ public class ProductoController {
     @GetMapping("/stock-bajo")
     public List<ProductoRespuesta> stockBajo() {
         return servicio.stockBajo().stream().map(ProductoRespuesta::de).toList();
+    }
+
+    @GetMapping("/rango")
+    public List<ProductoRespuesta> rango(@RequestParam int min, @RequestParam int max) {
+        List<ProductoRespuesta> respuesta = new ArrayList<>();
+        for (Producto producto : servicio.rango(min, max)) {
+            respuesta.add(ProductoRespuesta.de(producto));
+        }
+        return respuesta;
     }
 
     @PostMapping

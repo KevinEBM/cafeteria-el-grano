@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import co.cue.cafeteria.comun.NoEncontradoException;
@@ -100,5 +101,14 @@ class ProductoServiceTest {
         servicio.stockBajo();
 
         verify(productos).conStockBajo(5);
+    }
+
+    @Test
+    void rangoConMinimoMayorQueMaximoLanzaErrorYNoConsultaLaBase() {
+        assertThatThrownBy(() -> servicio.rango(5000, 3000))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("El precio mínimo no puede ser mayor que el máximo");
+
+        verifyNoInteractions(productos);
     }
 }
