@@ -16,6 +16,5 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     @Query("select p from Producto p where p.stock <= :minimo order by p.stock, p.nombre")
     List<Producto> conStockBajo(@Param("minimo") int minimo);
 
-    /** Productos con precio entre min y max (Between incluye los dos límites), del más barato al más caro. */
     List<Producto> findByPrecioBetweenOrderByPrecio(int min, int max);
 }

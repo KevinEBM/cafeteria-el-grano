@@ -13,7 +13,6 @@ public interface VentaRepository extends JpaRepository<Venta, Long> {
     @EntityGraph(attributePaths = "producto")
     List<Venta> findAllByOrderByIdDesc();
 
-    /** Expresión constructora: la consulta crea los records directamente. */
     @Query("""
             select new co.cue.cafeteria.venta.TotalPorProducto(v.producto.nombre, sum(v.cantidad), sum(v.total))
             from Venta v
