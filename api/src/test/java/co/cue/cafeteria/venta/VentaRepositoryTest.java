@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
-/** Prueba de la consulta con group by: repositorios de verdad contra H2 en memoria. */
 @DataJpaTest
 class VentaRepositoryTest {
 
